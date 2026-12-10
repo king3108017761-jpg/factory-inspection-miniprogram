@@ -1,0 +1,13 @@
+.stat-row { display: flex; gap: 16rpx; margin: 20rpx 24rpx 0; }
+.stat-box { flex: 1; background: #fff; border-radius: 16rpx; padding: 24rpx 10rpx; text-align: center; box-shadow: 0 2rpx 8rpx rgba(20,30,50,0.05); }
+.stat-num { font-size: 40rpx; font-weight: 700; color: #1f6feb; }
+.stat-num.warn { color: #c5221f; }
+.topbar { margin: 20rpx 24rpx 0; }
+.btn-primary.small { line-height: 76rpx; font-size: 28rpx; }
+.field-label { font-size: 26rpx; color: #5f6368; margin: 20rpx 0 10rpx; }
+.picker, .input { background: #f0f2f5; border-radius: 10rpx; padding: 16rpx 20rpx; font-size: 27rpx; }
+.submit { margin-top: 26rpx; }
+.dev { padding: 18rpx 0; border-bottom: 1rpx solid #eef1f4; }
+.dev:last-child { border-bottom: none; }
+.dev-name { font-size: 29rpx; font-weight: 600; }
+.line { display: block; margin-top: 5rpx; }
