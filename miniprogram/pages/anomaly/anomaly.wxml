@@ -1,0 +1,40 @@
+<view class="topbar">
+  <view class="btn-primary small" bindtap="toggleForm">{{showForm ? '收起上报表单' : '＋ 手动上报异常'}}</view>
+</view>
+
+<view wx:if="{{showForm}}" class="card">
+  <view class="card-title">上报异常</view>
+  <view class="field-label">设备</view>
+  <picker mode="selector" range="{{deviceNames}}" value="{{deviceIdx}}" bindchange="onDeviceChange">
+    <view class="picker">{{deviceNames[deviceIdx]}} ▾</view>
+  </picker>
+  <view class="field-label">等级</view>
+  <picker mode="selector" range="{{levels}}" value="{{levelIdx}}" bindchange="onLevelChange">
+    <view class="picker">{{levels[levelIdx]}} ▾</view>
+  </picker>
+  <view class="field-label">标题</view>
+  <input class="input" placeholder="如：电机异响" value="{{formTitle}}" bindinput="onTitle" />
+  <view class="field-label">描述</view>
+  <textarea class="textarea" placeholder="异常现象、位置、影响（选填）" value="{{formDesc}}" bindinput="onDesc" maxlength="200" />
+  <view class="btn-primary submit" bindtap="create">提交上报</view>
+</view>
+
+<view class="card">
+  <view class="card-title">异常报告（{{list.length}}）</view>
+  <view wx:if="{{list.length === 0}}" class="empty">暂无异常报告</view>
+  <view wx:for="{{list}}" wx:key="id" class="ano">
+    <view class="row-between">
+      <view class="ano-title">{{item.title}}</view>
+      <view class="tag {{item.statusClass}}">{{item.status}}</view>
+    </view>
+    <view class="muted line">{{item.id}} · {{item.deviceName}}（{{item.deviceId}}）· 等级 {{item.level}}</view>
+    <view wx:if="{{item.desc}}" class="ano-desc">{{item.desc}}</view>
+    <view class="muted line">上报：{{item.reporter}} · {{item.date}} {{item.time}} · 来源：{{item.source}}</view>
+    <view wx:if="{{item.handler}}" class="muted line">处理人：{{item.handler}}</view>
+    <view class="ano-actions">
+      <view wx:if="{{item.status === '待处理'}}" class="mini-btn" data-id="{{item.id}}" data-status="处理中" bindtap="changeStatus">开始处理</view>
+      <view wx:if="{{item.status === '处理中'}}" class="mini-btn" data-id="{{item.id}}" data-status="已关闭" bindtap="changeStatus">关闭异常</view>
+      <view wx:if="{{item.status === '待处理'}}" class="mini-btn ghost" data-id="{{item.id}}" data-status="已关闭" bindtap="changeStatus">直接关闭</view>
+    </view>
+  </view>
+</view>
