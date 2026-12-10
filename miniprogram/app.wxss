@@ -1,0 +1,39 @@
+/* app.wxss 全局样式 */
+page {
+  background: #f4f6f8;
+  color: #1c2330;
+  font-size: 28rpx;
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+.card {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin: 20rpx 24rpx 0;
+  box-shadow: 0 2rpx 8rpx rgba(20, 30, 50, 0.05);
+}
+.card-title { font-size: 30rpx; font-weight: 600; margin-bottom: 16rpx; }
+.row { display: flex; align-items: center; }
+.row-between { display: flex; align-items: center; justify-content: space-between; }
+.muted { color: #8a919c; font-size: 24rpx; }
+.tag {
+  display: inline-block; padding: 2rpx 14rpx; border-radius: 999rpx;
+  font-size: 22rpx; line-height: 36rpx;
+}
+.tag-run { background: #e6f4ea; color: #137333; }
+.tag-idle { background: #fef7e0; color: #b06000; }
+.tag-fix { background: #fce8e6; color: #c5221f; }
+.tag-ok { background: #e6f4ea; color: #137333; }
+.tag-bad { background: #fce8e6; color: #c5221f; }
+.tag-wait { background: #fce8e6; color: #c5221f; }
+.tag-doing { background: #fef7e0; color: #b06000; }
+.tag-done { background: #e8eaed; color: #5f6368; }
+.btn-primary {
+  background: #1f6feb; color: #fff; border-radius: 12rpx;
+  font-size: 30rpx; line-height: 88rpx; text-align: center;
+}
+.btn-ghost {
+  background: #fff; color: #1f6feb; border: 1rpx solid #1f6feb;
+  border-radius: 12rpx; font-size: 28rpx; line-height: 80rpx; text-align: center;
+}
+.empty { text-align: center; color: #8a919c; padding: 60rpx 0; font-size: 26rpx; }
