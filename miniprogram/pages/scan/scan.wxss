@@ -1,0 +1,7 @@
+.scan-head { text-align: center; padding: 48rpx 40rpx 8rpx; }
+.scan-icon { font-size: 88rpx; color: #1f6feb; line-height: 1; }
+.scan-title { font-size: 34rpx; font-weight: 700; margin-top: 16rpx; }
+.scan-desc { color: #8a919c; font-size: 24rpx; line-height: 1.6; margin-top: 12rpx; }
+.dev { display: flex; align-items: center; justify-content: space-between; padding: 20rpx 0; border-bottom: 1rpx solid #eef1f4; }
+.dev:last-child { border-bottom: none; }
+.dev-name { font-size: 29rpx; font-weight: 500; margin-bottom: 4rpx; }

@@ -1,0 +1,17 @@
+<view class="scan-head">
+  <view class="scan-icon">▦</view>
+  <view class="scan-title">模拟扫码点检</view>
+  <view class="scan-desc">演示版说明：真实上线时点「扫码」调用摄像头扫设备铭牌二维码直达表单；本演示无法调摄像头，请点选下方设备模拟扫码结果。</view>
+</view>
+
+<view class="card">
+  <view class="card-title">选择设备（模拟扫码）</view>
+  <view wx:for="{{devices}}" wx:key="id" class="dev" data-id="{{item.id}}" bindtap="pick">
+    <view class="dev-main">
+      <view class="dev-name">{{item.name}}</view>
+      <view class="muted">{{item.id}} · {{item.type}} · {{item.workshop}} · {{item.location}}</view>
+    </view>
+    <view wx:if="{{item.done}}" class="tag tag-ok">今日已检</view>
+    <view wx:else class="tag tag-doing">点检 ›</view>
+  </view>
+</view>
