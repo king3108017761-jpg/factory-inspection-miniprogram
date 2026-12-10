@@ -1,0 +1,6 @@
+.title { font-size: 33rpx; font-weight: 700; }
+.line { display: block; margin-top: 8rpx; }
+.item-row { padding: 16rpx 0; border-bottom: 1rpx solid #eef1f4; }
+.item-row:last-child { border-bottom: none; }
+.item-name { font-size: 28rpx; }
+.item-val { font-size: 28rpx; font-weight: 600; }

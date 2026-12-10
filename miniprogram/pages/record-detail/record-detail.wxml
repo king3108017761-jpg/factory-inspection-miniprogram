@@ -1,0 +1,26 @@
+<block wx:if="{{record}}">
+  <view class="card">
+    <view class="row-between">
+      <view class="title">{{record.deviceName}}</view>
+      <view class="tag {{record.result === '异常' ? 'tag-bad' : 'tag-ok'}}">{{record.result}}</view>
+    </view>
+    <view class="muted line">{{record.deviceId}} · {{record.date}} {{record.time}}</view>
+    <view class="muted line">点检人：{{record.inspector}}</view>
+    <view wx:if="{{record.photo}}" class="muted line">照片：{{record.photo}}</view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">点检明细</view>
+    <view wx:for="{{record.items}}" wx:key="name" class="row-between item-row">
+      <view class="item-name">{{item.name}}</view>
+      <view wx:if="{{item.type === 'number'}}" class="item-val">{{item.value}} {{item.unit}}</view>
+      <view wx:else class="tag {{item.value === '异常' ? 'tag-bad' : 'tag-ok'}}">{{item.value}}</view>
+    </view>
+  </view>
+
+  <view wx:if="{{record.remark}}" class="card">
+    <view class="card-title">备注</view>
+    <view>{{record.remark}}</view>
+  </view>
+</block>
+<view wx:else class="empty">记录不存在</view>
