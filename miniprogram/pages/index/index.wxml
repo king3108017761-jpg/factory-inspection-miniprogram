@@ -1,0 +1,38 @@
+<view class="hero">
+  <view class="hero-factory">{{factory}}</view>
+  <view class="hero-sub">设备点检 · 今日进度</view>
+  <view class="hero-progress">
+    <view class="hero-num">{{stats.done}}<text class="hero-total"> / {{stats.total}} 台</text></view>
+    <view class="hero-rate">完成率 {{stats.rate}}%</view>
+  </view>
+  <view class="bar"><view class="bar-inner" style="width: {{stats.rate}}%"></view></view>
+  <view class="hero-row">
+    <view class="hero-chip" bindtap="goAnomaly">待处理异常 {{stats.anomalyOpen}} 条 ›</view>
+    <view class="hero-chip" bindtap="goAdmin">简易后台 ›</view>
+  </view>
+</view>
+
+<view class="card">
+  <view class="card-title">今日待点检</view>
+  <view wx:for="{{tasks}}" wx:key="id" class="task" data-id="{{item.id}}" data-done="{{item.done}}" bindtap="goInspect">
+    <view class="task-main">
+      <view class="task-name">{{item.name}}</view>
+      <view class="muted">{{item.id}} · {{item.workshop}} · {{item.location}}</view>
+    </view>
+    <view wx:if="{{item.done}}" class="tag {{item.result === '异常' ? 'tag-bad' : 'tag-ok'}}">已检 · {{item.result}}</view>
+    <view wx:else class="tag tag-doing">去点检 ›</view>
+  </view>
+</view>
+
+<view class="card">
+  <view class="card-title">设备状态总览</view>
+  <view wx:for="{{devices}}" wx:key="id" class="row-between dev-row">
+    <view>
+      <view>{{item.name}}</view>
+      <view class="muted">{{item.id}} · {{item.workshop}}</view>
+    </view>
+    <view class="tag {{item.statusClass}}">{{item.status}}</view>
+  </view>
+</view>
+
+<view class="foot muted">演示数据均为虚构 · 恒丰精密（演示）</view>
