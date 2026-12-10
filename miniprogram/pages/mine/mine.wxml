@@ -1,0 +1,19 @@
+<view class="profile">
+  <view class="avatar">张</view>
+  <view>
+    <view class="p-name">{{user}}</view>
+    <view class="muted">{{factory}} · 点检员（演示账号）</view>
+  </view>
+</view>
+
+<view class="card">
+  <view class="menu" bindtap="goAnomaly"><view>异常报告</view><view class="muted">未关闭 {{stats.anomalyOpen}} 条 ›</view></view>
+  <view class="menu" bindtap="goAdmin"><view>简易后台（台账 / 统计）</view><view class="muted">›</view></view>
+  <view class="menu" bindtap="goRecords"><view>我的点检记录</view><view class="muted">›</view></view>
+</view>
+
+<view class="card">
+  <view class="card-title">关于本演示</view>
+  <view class="about">本小程序为作品演示版：工厂「恒丰精密（演示）」及全部设备、人员、记录均为虚构数据，存储于本机缓存，无后端、无真实业务数据。正式版可接入云开发后端、真实扫码与消息提醒。</view>
+  <view class="btn-ghost reset" bindtap="reset">重置演示数据</view>
+</view>

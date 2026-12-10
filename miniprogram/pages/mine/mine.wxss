@@ -1,0 +1,10 @@
+.profile { display: flex; align-items: center; gap: 22rpx; background: #fff; padding: 32rpx 28rpx; margin: 20rpx 24rpx 0; border-radius: 16rpx; }
+.avatar {
+  width: 96rpx; height: 96rpx; border-radius: 50%; background: #1f6feb; color: #fff;
+  font-size: 40rpx; text-align: center; line-height: 96rpx;
+}
+.p-name { font-size: 32rpx; font-weight: 700; margin-bottom: 6rpx; }
+.menu { display: flex; justify-content: space-between; align-items: center; padding: 24rpx 0; border-bottom: 1rpx solid #eef1f4; font-size: 29rpx; }
+.menu:last-child { border-bottom: none; }
+.about { color: #5f6368; font-size: 26rpx; line-height: 1.7; }
+.reset { margin-top: 24rpx; }
