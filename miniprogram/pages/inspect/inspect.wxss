@@ -1,0 +1,29 @@
+.dev-head .dev-name { font-size: 34rpx; font-weight: 700; margin-bottom: 8rpx; }
+.dev-head .muted { display: block; margin-top: 4rpx; }
+.item { padding: 20rpx 0; border-bottom: 1rpx solid #eef1f4; }
+.item:last-child { border-bottom: none; }
+.item-name { font-size: 29rpx; font-weight: 500; }
+.seg { display: flex; gap: 16rpx; margin-top: 14rpx; }
+.seg-btn {
+  flex: 1; text-align: center; line-height: 64rpx; border-radius: 10rpx;
+  background: #f0f2f5; color: #5f6368; font-size: 27rpx;
+}
+.seg-ok-on { background: #137333; color: #fff; }
+.seg-bad-on { background: #c5221f; color: #fff; }
+.num-row { display: flex; align-items: center; gap: 14rpx; margin-top: 14rpx; }
+.num-input {
+  flex: 1; background: #f0f2f5; border-radius: 10rpx; padding: 0 20rpx;
+  height: 68rpx; font-size: 28rpx;
+}
+.num-unit { color: #5f6368; font-size: 27rpx; min-width: 60rpx; }
+.photo {
+  border: 2rpx dashed #c3cad2; border-radius: 12rpx; color: #8a919c;
+  text-align: center; line-height: 140rpx; font-size: 26rpx;
+}
+.photo-on { border-color: #137333; color: #137333; background: #e6f4ea; }
+.remark {
+  width: 100%; box-sizing: border-box; background: #f0f2f5; border-radius: 10rpx;
+  padding: 18rpx; min-height: 140rpx; font-size: 27rpx;
+}
+.submit-wrap { margin: 32rpx 24rpx 60rpx; }
+.submit-tip { text-align: center; margin-top: 14rpx; }

@@ -1,0 +1,35 @@
+<view wx:if="{{device}}" class="card dev-head">
+  <view class="dev-name">{{device.name}}</view>
+  <view class="muted">{{device.id}} · {{device.type}} · {{device.workshop}} · {{device.location}}</view>
+  <view class="muted">型号 {{device.model}} · 状态 {{device.status}}</view>
+</view>
+
+<view class="card">
+  <view class="card-title">点检项目</view>
+  <view wx:for="{{items}}" wx:key="name" class="item">
+    <view class="row-between">
+      <view class="item-name">{{item.name}}</view>
+      <view wx:if="{{item.type === 'number'}}" class="muted">正常范围 {{item.normal}}</view>
+    </view>
+    <view wx:if="{{item.type === 'toggle'}}" class="seg">
+      <view class="seg-btn {{item.value === '正常' ? 'seg-ok-on' : ''}}" data-idx="{{index}}" data-val="正常" bindtap="onToggle">正常</view>
+      <view class="seg-btn {{item.value === '异常' ? 'seg-bad-on' : ''}}" data-idx="{{index}}" data-val="异常" bindtap="onToggle">异常</view>
+    </view>
+    <view wx:else class="num-row">
+      <input class="num-input" type="digit" placeholder="输入读数" value="{{item.value}}" data-idx="{{index}}" bindinput="onNumber" />
+      <view class="num-unit">{{item.unit}}</view>
+    </view>
+  </view>
+</view>
+
+<view class="card">
+  <view class="card-title">现场照片（演示占位）</view>
+  <view class="photo {{photoTaken ? 'photo-on' : ''}}" bindtap="onPhoto">{{photoTaken ? '已拍照（演示占位）· 点按取消' : '＋ 拍照 / 选图（演示占位）'}}</view>
+  <view class="card-title" style="margin-top: 28rpx;">备注</view>
+  <textarea class="remark" placeholder="异常情况或补充说明（选填）" value="{{remark}}" bindinput="onRemark" maxlength="200" />
+</view>
+
+<view class="submit-wrap">
+  <view class="btn-primary" bindtap="submit">提交点检</view>
+  <view class="muted submit-tip">任一项目选「异常」，提交后将自动生成异常报告</view>
+</view>
