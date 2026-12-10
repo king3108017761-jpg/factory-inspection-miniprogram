@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>工厂设备点检小程序 · 演示预览（数据全虚构）</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#2b3138; font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; display:flex; flex-direction:column; align-items:center; padding:28px 12px 40px; color:#1c2330; }
+  .page-title { color:#e8eaed; font-size:18px; font-weight:700; margin-bottom:6px; text-align:center; }
+  .page-sub { color:#9aa0a6; font-size:12.5px; margin-bottom:18px; text-align:center; line-height:1.6; max-width:430px; }
+  .phone { width:390px; max-width:96vw; height:780px; max-height:86vh; background:#f4f6f8; border-radius:36px; border:10px solid #111; overflow:hidden; display:flex; flex-direction:column; box-shadow:0 18px 50px rgba(0,0,0,.5); }
+  .navbar { background:#1f6feb; color:#fff; padding:14px 16px 12px; font-size:16px; font-weight:700; text-align:center; flex:none; }
+  .navbar small { display:block; font-weight:400; font-size:11px; opacity:.85; margin-top:2px; }
+  .screen { flex:1; overflow-y:auto; padding-bottom:14px; }
+  .tabbar { flex:none; display:flex; background:#fff; border-top:1px solid #e3e7ec; }
+  .tabbar button { flex:1; background:none; border:none; padding:10px 0 12px; font-size:13px; color:#8a919c; cursor:pointer; }
+  .tabbar button.on { color:#1f6feb; font-weight:700; }
+  .hero { background:#1f6feb; color:#fff; padding:18px; }
+  .hero h2 { font-size:19px; }
+  .hero .sub { font-size:12px; opacity:.85; margin-top:3px; }
+  .hero .nums { display:flex; justify-content:space-between; align-items:baseline; margin-top:14px; }
+  .hero .big { font-size:30px; font-weight:700; }
+  .hero .big span { font-size:14px; font-weight:400; opacity:.9; }
+  .bar { height:6px; background:rgba(255,255,255,.3); border-radius:99px; margin-top:8px; overflow:hidden; }
+  .bar i { display:block; height:100%; background:#fff; border-radius:99px; transition:width .3s; }
+  .hero .chips { display:flex; gap:8px; margin-top:14px; }
+  .hero .chips button { background:rgba(255,255,255,.16); color:#fff; border:none; border-radius:99px; padding:7px 13px; font-size:12px; cursor:pointer; }
+  .card { background:#fff; border-radius:12px; padding:16px; margin:12px 12px 0; box-shadow:0 1px 4px rgba(20,30,50,.05); }
+  .card h3 { font-size:15px; margin-bottom:10px; }
+  .muted { color:#8a919c; font-size:12px; }
+  .rowb { display:flex; align-items:center; justify-content:space-between; }
+  .item { padding:11px 0; border-bottom:1px solid #eef1f4; }
+  .item:last-child { border-bottom:none; }
+  .item .nm { font-size:14.5px; font-weight:500; margin-bottom:2px; }
+  .clickable { cursor:pointer; }
+  .tag { display:inline-block; padding:2px 10px; border-radius:99px; font-size:11px; line-height:19px; white-space:nowrap; }
+  .t-run { background:#e6f4ea; color:#137333; } .t-idle { background:#fef7e0; color:#b06000; }
+  .t-fix { background:#fce8e6; color:#c5221f; } .t-ok { background:#e6f4ea; color:#137333; }
+  .t-bad { background:#fce8e6; color:#c5221f; } .t-wait { background:#fce8e6; color:#c5221f; }
+  .t-doing { background:#fef7e0; color:#b06000; } .t-done { background:#e8eaed; color:#5f6368; }
+  .btn { display:block; width:100%; background:#1f6feb; color:#fff; border:none; border-radius:10px; padding:13px; font-size:15px; cursor:pointer; text-align:center; }
+  .btn.ghost { background:#fff; color:#1f6feb; border:1px solid #1f6feb; }
+  .seg { display:flex; gap:8px; margin-top:9px; }
+  .seg button { flex:1; border:none; border-radius:8px; padding:9px 0; font-size:13.5px; background:#f0f2f5; color:#5f6368; cursor:pointer; }
+  .seg button.ok-on { background:#137333; color:#fff; }
+  .seg button.bad-on { background:#c5221f; color:#fff; }
+  input[type=text], input[type=number], textarea, select { width:100%; background:#f0f2f5; border:none; border-radius:8px; padding:11px 12px; font-size:14px; margin-top:8px; font-family:inherit; }
+  textarea { min-height:70px; resize:vertical; }
+  .numrow { display:flex; align-items:center; gap:8px; }
+  .numrow input { flex:1; } .numrow span { color:#5f6368; font-size:13.5px; min-width:30px; }
+  .photo { border:2px dashed #c3cad2; border-radius:10px; color:#8a919c; text-align:center; padding:26px 0; font-size:13px; cursor:pointer; margin-top:4px; }
+  .photo.on { border-color:#137333; color:#137333; background:#e6f4ea; }
+  .label { font-size:12.5px; color:#5f6368; margin-top:14px; }
+  .mini { background:#1f6feb; color:#fff; border:none; border-radius:7px; padding:6px 13px; font-size:12px; cursor:pointer; }
+  .mini.ghost { background:#fff; color:#5f6368; border:1px solid #c3cad2; }
+  .stat3 { display:flex; gap:8px; margin:12px 12px 0; }
+  .stat3 .box { flex:1; background:#fff; border-radius:12px; padding:14px 4px; text-align:center; }
+  .stat3 .n { font-size:21px; font-weight:700; color:#1f6feb; }
+  .stat3 .n.warn { color:#c5221f; }
+  .filters { display:flex; gap:8px; }
+  .filters select { margin-top:0; }
+  .empty { text-align:center; color:#8a919c; padding:30px 0; font-size:13px; }
+  .foot { text-align:center; color:#8a919c; font-size:11.5px; padding:18px 0 6px; }
+  .toast { position:fixed; left:50%; bottom:110px; transform:translateX(-50%); background:rgba(20,25,35,.92); color:#fff; padding:10px 18px; border-radius:99px; font-size:13.5px; opacity:0; pointer-events:none; transition:opacity .25s; z-index:9; max-width:88vw; text-align:center; }
+  .toast.show { opacity:1; }
+  .scanhead { text-align:center; padding:26px 24px 4px; }
+  .scanhead .ic { font-size:46px; color:#1f6feb; line-height:1; }
+  .scanhead h3 { font-size:17px; margin-top:10px; }
+  .scanhead p { color:#8a919c; font-size:12px; line-height:1.6; margin-top:8px; }
+  .desc { font-size:13.5px; line-height:1.55; margin-top:5px; }
+  .actions { display:flex; gap:7px; margin-top:10px; }
+</style>
+</head>
+<body>
+<div class="page-title">工厂设备点检小程序 · 作品演示</div>
+<div class="page-sub">虚构工厂「恒丰精密（演示）」，设备 / 人员 / 记录均为演示数据，无任何真实企业数据。<br>操作：首页点「去点检」或底部「点检」选设备 → 填表提交 → 记录页可见；任一项选「异常」将自动生成异常报告。</div>
+
+<div class="phone">
+  <div class="navbar">工厂设备点检<small id="navSub">恒丰精密（演示）</small></div>
+  <div class="screen" id="screen"></div>
+  <div class="tabbar">
+    <button data-tab="home" class="on">首页</button>
+    <button data-tab="scan">点检</button>
+    <button data-tab="records">记录</button>
+    <button data-tab="mine">我的</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+'use strict';
+/* ===== 数据层（与小程序 utils/store.js 同一套演示种子数据，日期按打开当天动态生成） ===== */
+function dstr(off){ var d=new Date(); d.setDate(d.getDate()+(off||0)); var m=d.getMonth()+1, day=d.getDate(); return d.getFullYear()+'-'+(m<10?'0'+m:m)+'-'+(day<10?'0'+day:day); }
+var FACTORY='恒丰精密（演示）', USER='张伟（演示）';
+var DEVICES=[
+ {id:'EQ-001',name:'1号注塑机',type:'注塑机',workshop:'注塑车间',location:'A区1排',status:'运行',model:'HT-180T（演示）',installDate:'2023-05-12'},
+ {id:'EQ-002',name:'2号注塑机',type:'注塑机',workshop:'注塑车间',location:'A区2排',status:'运行',model:'HT-180T（演示）',installDate:'2023-05-12'},
+ {id:'EQ-003',name:'螺杆式空压机',type:'空压机',workshop:'动力车间',location:'空压站',status:'运行',model:'SA-37（演示）',installDate:'2022-09-03'},
+ {id:'EQ-004',name:'数控车床CK6140',type:'数控车床',workshop:'机加车间',location:'B区3排',status:'运行',model:'CK6140（演示）',installDate:'2021-11-20'},
+ {id:'EQ-005',name:'数控铣床XK7136',type:'数控铣床',workshop:'机加车间',location:'B区4排',status:'待机',model:'XK7136（演示）',installDate:'2022-03-15'},
+ {id:'EQ-006',name:'桥式起重机5T',type:'起重机',workshop:'装配车间',location:'C区上方',status:'运行',model:'QD-5T（演示）',installDate:'2020-07-01'},
+ {id:'EQ-007',name:'冷却塔CT-100',type:'冷却塔',workshop:'动力车间',location:'厂房北侧',status:'维修',model:'CT-100（演示）',installDate:'2021-06-18'},
+ {id:'EQ-008',name:'激光打标机',type:'打标机',workshop:'装配车间',location:'C区2排',status:'运行',model:'LM-20W（演示）',installDate:'2024-02-26'}
+];
+var TEMPLATES={
+ '注塑机':[{name:'液压油位是否正常',type:'toggle'},{name:'模具温度',type:'number',unit:'℃',normal:'180-230'},{name:'安全门开关是否灵敏',type:'toggle'},{name:'料筒加热圈有无损坏',type:'toggle'},{name:'急停按钮功能是否正常',type:'toggle'}],
+ '空压机':[{name:'排气压力',type:'number',unit:'MPa',normal:'0.6-0.8'},{name:'油位是否在刻度线内',type:'toggle'},{name:'排水阀排水是否正常',type:'toggle'},{name:'运行有无异响',type:'toggle'}],
+ '数控车床':[{name:'主轴运行有无异响',type:'toggle'},{name:'切削液液位',type:'number',unit:'L',normal:'≥40'},{name:'导轨润滑是否正常',type:'toggle'},{name:'卡盘夹紧是否可靠',type:'toggle'}],
+ '数控铣床':[{name:'主轴运行有无异响',type:'toggle'},{name:'切削液液位',type:'number',unit:'L',normal:'≥40'},{name:'各轴移动是否顺畅',type:'toggle'},{name:'刀库换刀是否正常',type:'toggle'}],
+ '起重机':[{name:'钢丝绳有无断丝',type:'toggle'},{name:'吊钩防脱装置是否完好',type:'toggle'},{name:'限位开关是否灵敏',type:'toggle'},{name:'遥控器信号是否正常',type:'toggle'}],
+ '冷却塔':[{name:'风机运行有无异响',type:'toggle'},{name:'水位是否正常',type:'toggle'},{name:'填料有无堵塞',type:'toggle'},{name:'电机电流',type:'number',unit:'A',normal:'≤28'}],
+ '打标机':[{name:'激光输出是否稳定',type:'toggle'},{name:'振镜扫描是否正常',type:'toggle'},{name:'冷却风扇是否运转',type:'toggle'},{name:'急停按钮功能是否正常',type:'toggle'}],
+ '通用':[{name:'外观有无破损',type:'toggle'},{name:'运行有无异响',type:'toggle'},{name:'急停/安全装置是否正常',type:'toggle'}]
+};
+var state=null;
+function seedState(){
+ var t=dstr(0), y=dstr(-1);
+ return {
+  records:[
+   {id:'R-1003',deviceId:'EQ-001',deviceName:'1号注塑机',date:t,time:'08:12',inspector:'张伟（演示）',result:'正常',remark:'',items:[{name:'液压油位是否正常',type:'toggle',value:'正常'},{name:'模具温度',type:'number',unit:'℃',value:'205'},{name:'安全门开关是否灵敏',type:'toggle',value:'正常'},{name:'料筒加热圈有无损坏',type:'toggle',value:'正常'},{name:'急停按钮功能是否正常',type:'toggle',value:'正常'}]},
+   {id:'R-1002',deviceId:'EQ-003',deviceName:'螺杆式空压机',date:t,time:'08:30',inspector:'李强（演示）',result:'正常',remark:'',items:[{name:'排气压力',type:'number',unit:'MPa',value:'0.72'},{name:'油位是否在刻度线内',type:'toggle',value:'正常'},{name:'排水阀排水是否正常',type:'toggle',value:'正常'},{name:'运行有无异响',type:'toggle',value:'正常'}]},
+   {id:'R-1001',deviceId:'EQ-006',deviceName:'桥式起重机5T',date:t,time:'09:05',inspector:'王芳（演示）',result:'异常',remark:'钢丝绳第3股有轻微断丝，已上报。',items:[{name:'钢丝绳有无断丝',type:'toggle',value:'异常'},{name:'吊钩防脱装置是否完好',type:'toggle',value:'正常'},{name:'限位开关是否灵敏',type:'toggle',value:'正常'},{name:'遥控器信号是否正常',type:'toggle',value:'正常'}]},
+   {id:'R-0999',deviceId:'EQ-002',deviceName:'2号注塑机',date:y,time:'08:20',inspector:'张伟（演示）',result:'正常',remark:'',items:[{name:'液压油位是否正常',type:'toggle',value:'正常'},{name:'模具温度',type:'number',unit:'℃',value:'198'},{name:'安全门开关是否灵敏',type:'toggle',value:'正常'},{name:'料筒加热圈有无损坏',type:'toggle',value:'正常'},{name:'急停按钮功能是否正常',type:'toggle',value:'正常'}]},
+   {id:'R-0998',deviceId:'EQ-004',deviceName:'数控车床CK6140',date:y,time:'08:45',inspector:'李强（演示）',result:'正常',remark:'',items:[{name:'主轴运行有无异响',type:'toggle',value:'正常'},{name:'切削液液位',type:'number',unit:'L',value:'52'},{name:'导轨润滑是否正常',type:'toggle',value:'正常'},{name:'卡盘夹紧是否可靠',type:'toggle',value:'正常'}]}
+  ],
+  anomalies:[
+   {id:'A-101',deviceId:'EQ-006',deviceName:'桥式起重机5T',title:'钢丝绳轻微断丝',desc:'点检发现钢丝绳第3股有轻微断丝，建议停机更换后复检。',level:'高',status:'处理中',reporter:'王芳（演示）',date:t,time:'09:06',source:'点检自动生成',handler:'赵师傅（演示）'},
+   {id:'A-100',deviceId:'EQ-007',deviceName:'冷却塔CT-100',title:'风机异响',desc:'风机运行时有周期性异响，设备已置为维修状态。',level:'中',status:'待处理',reporter:'李强（演示）',date:y,time:'15:40',source:'手动上报',handler:''}
+  ],
+  seqR:1004, seqA:102
+ };
+}
+function save(){ try{ localStorage.setItem('dj_preview_v1', JSON.stringify(state)); }catch(e){} }
+function load(){ try{ var s=localStorage.getItem('dj_preview_v1'); if(s){ state=JSON.parse(s); return; } }catch(e){} state=seedState(); save(); }
+load();
+
+/* ===== 工具 ===== */
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+function $(id){ return document.getElementById(id); }
+function toast(msg){ var t=$('toast'); t.textContent=msg; t.classList.add('show'); setTimeout(function(){ t.classList.remove('show'); },2200); }
+function device(id){ for(var i=0;i<DEVICES.length;i++) if(DEVICES[i].id===id) return DEVICES[i]; return null; }
+function todayDone(){ var t=dstr(0), m={}; state.records.forEach(function(r){ if(r.date===t) m[r.deviceId]=r; }); return m; }
+function stats(){ var m=todayDone(), done=Object.keys(m).length; var open=state.anomalies.filter(function(a){return a.status!=='已关闭';}).length; return { total:DEVICES.length, done:done, rate:DEVICES.length?Math.round(done/DEVICES.length*100):0, open:open }; }
+function statusTag(s){ var c=s==='运行'?'t-run':(s==='维修'?'t-fix':'t-idle'); return '<span class="tag '+c+'">'+s+'</span>'; }
+function anoTag(s){ var c=s==='待处理'?'t-wait':(s==='处理中'?'t-doing':'t-done'); return '<span class="tag '+c+'">'+s+'</span>'; }
+
+/* ===== 视图 ===== */
+var view='home', curDevice=null, formItems=[], photoOn=false, remarkVal='', recFilter={dev:'',date:''};
+
+function render(){
+ document.querySelectorAll('.tabbar button').forEach(function(b){ b.classList.toggle('on', b.dataset.tab===view || (view==='inspect'&&b.dataset.tab==='scan') || (view==='anomaly'&&b.dataset.tab==='mine') || (view==='admin'&&b.dataset.tab==='mine') || (view==='detail'&&b.dataset.tab==='records')); });
+ $('navSub').textContent = view==='inspect'&&curDevice ? ('点检 · '+curDevice.name) : FACTORY;
+ var el=$('screen');
+ if(view==='home') el.innerHTML=vHome();
+ else if(view==='scan') el.innerHTML=vScan();
+ else if(view==='inspect') el.innerHTML=vInspect();
+ else if(view==='records') el.innerHTML=vRecords();
+ else if(view==='detail') el.innerHTML=vDetail();
+ else if(view==='anomaly') el.innerHTML=vAnomaly();
+ else if(view==='admin') el.innerHTML=vAdmin();
+ else if(view==='mine') el.innerHTML=vMine();
+ el.scrollTop=0; bind();
+}
+function vHome(){
+ var s=stats(), m=todayDone();
+ var tasks=DEVICES.map(function(d){ var r=m[d.id]; return '<div class="item rowb clickable" data-act="task" data-id="'+d.id+'" data-done="'+(r?1:0)+'"><div><div class="nm">'+esc(d.name)+'</div><div class="muted">'+d.id+' · '+esc(d.workshop)+' · '+esc(d.location)+'</div></div>'+(r?'<span class="tag '+(r.result==='异常'?'t-bad':'t-ok')+'">已检 · '+r.result+'</span>':'<span class="tag t-doing">去点检 ›</span>')+'</div>'; }).join('');
+ var devs=DEVICES.map(function(d){ return '<div class="item rowb"><div><div class="nm">'+esc(d.name)+'</div><div class="muted">'+d.id+' · '+esc(d.workshop)+'</div></div>'+statusTag(d.status)+'</div>'; }).join('');
+ return '<div class="hero"><h2>'+FACTORY+'</h2><div class="sub">设备点检 · 今日进度</div><div class="nums"><div class="big">'+s.done+'<span> / '+s.total+' 台</span></div><div>完成率 '+s.rate+'%</div></div><div class="bar"><i style="width:'+s.rate+'%"></i></div><div class="chips"><button data-act="go" data-v="anomaly">待处理异常 '+s.open+' 条 ›</button><button data-act="go" data-v="admin">简易后台 ›</button></div></div>'
+  +'<div class="card"><h3>今日待点检</h3>'+tasks+'</div>'
+  +'<div class="card"><h3>设备状态总览</h3>'+devs+'</div>'
+  +'<div class="foot">演示数据均为虚构 · '+FACTORY+'</div>';
+}
+function vScan(){
+ var m=todayDone();
+ var list=DEVICES.map(function(d){ return '<div class="item rowb clickable" data-act="pick" data-id="'+d.id+'"><div><div class="nm">'+esc(d.name)+'</div><div class="muted">'+d.id+' · '+esc(d.type)+' · '+esc(d.workshop)+' · '+esc(d.location)+'</div></div>'+(m[d.id]?'<span class="tag t-ok">今日已检</span>':'<span class="tag t-doing">点检 ›</span>')+'</div>'; }).join('');
+ return '<div class="scanhead"><div class="ic">▦</div><h3>模拟扫码点检</h3><p>演示版说明：真实上线时调用摄像头扫设备铭牌二维码直达表单；本演示无法调摄像头，请点选下方设备模拟扫码结果。</p></div>'
+  +'<div class="card"><h3>选择设备（模拟扫码）</h3>'+list+'</div>';
+}
+function vInspect(){
+ var d=curDevice; if(!d) return '<div class="empty">请先在「点检」页选择设备</div>';
+ var items=formItems.map(function(it,i){
+   var head='<div class="rowb"><div class="nm">'+esc(it.name)+'</div>'+(it.type==='number'?'<div class="muted">正常范围 '+esc(it.normal)+'</div>':'')+'</div>';
+   var body= it.type==='toggle'
+     ? '<div class="seg"><button data-act="tog" data-i="'+i+'" data-v="正常" class="'+(it.value==='正常'?'ok-on':'')+'">正常</button><button data-act="tog" data-i="'+i+'" data-v="异常" class="'+(it.value==='异常'?'bad-on':'')+'">异常</button></div>'
+     : '<div class="numrow"><input type="number" step="any" placeholder="输入读数" data-num="'+i+'" value="'+esc(it.value)+'"><span>'+esc(it.unit||'')+'</span></div>';
+   return '<div class="item">'+head+body+'</div>';
+ }).join('');
+ return '<div class="card"><div class="nm" style="font-size:17px;font-weight:700;">'+esc(d.name)+'</div><div class="muted" style="margin-top:3px;">'+d.id+' · '+esc(d.type)+' · '+esc(d.workshop)+' · '+esc(d.location)+'</div><div class="muted">型号 '+esc(d.model)+' · 状态 '+esc(d.status)+'</div></div>'
+  +'<div class="card"><h3>点检项目</h3>'+items+'</div>'
+  +'<div class="card"><h3>现场照片（演示占位）</h3><div class="photo'+(photoOn?' on':'')+'" data-act="photo">'+(photoOn?'已拍照（演示占位）· 点按取消':'＋ 拍照 / 选图（演示占位）')+'</div>'
+  +'<div class="label">备注</div><textarea id="remark" placeholder="异常情况或补充说明（选填）" maxlength="200">'+esc(remarkVal)+'</textarea></div>'
+  +'<div style="margin:14px 12px 4px;"><button class="btn" data-act="submit">提交点检</button><div class="muted" style="text-align:center;margin-top:9px;">任一项目选「异常」，提交后将自动生成异常报告</div></div>';
+}
+function vRecords(){
+ var opts='<option value="">全部设备</option>'+DEVICES.map(function(d){ return '<option value="'+d.id+'"'+(recFilter.dev===d.id?' selected':'')+'>'+esc(d.name)+'</option>'; }).join('');
+ var list=state.records.filter(function(r){ return (!recFilter.dev||r.deviceId===recFilter.dev)&&(!recFilter.date||r.date===recFilter.date); });
+ var rows=list.length? list.map(function(r){ return '<div class="item rowb clickable" data-act="detail" data-id="'+r.id+'"><div><div class="nm">'+esc(r.deviceName)+'</div><div class="muted">'+r.date+' '+r.time+' · 点检人 '+esc(r.inspector)+'</div></div><span class="tag '+(r.result==='异常'?'t-bad':'t-ok')+'">'+r.result+'</span></div>'; }).join('') : '<div class="empty">暂无符合条件的点检记录</div>';
+ return '<div class="card"><div class="filters"><select id="fDev">'+opts+'</select><input type="date" id="fDate" style="margin-top:0;" value="'+esc(recFilter.date)+'"></div><div style="margin-top:10px;"><button class="mini ghost" data-act="clearf">清除筛选</button></div></div>'
+  +'<div class="card"><h3>点检记录（'+list.length+'）</h3>'+rows+'</div>';
+}
+function vDetail(){
+ var r=null; state.records.forEach(function(x){ if(x.id===vDetail.id) r=x; });
+ if(!r) return '<div class="empty">记录不存在</div>';
+ var rows=r.items.map(function(it){ return '<div class="item rowb"><div class="nm">'+esc(it.name)+'</div>'+(it.type==='number'?'<b>'+esc(it.value)+' '+esc(it.unit||'')+'</b>':'<span class="tag '+(it.value==='异常'?'t-bad':'t-ok')+'">'+it.value+'</span>')+'</div>'; }).join('');
+ return '<div class="card"><div class="rowb"><div class="nm" style="font-size:16.5px;font-weight:700;">'+esc(r.deviceName)+'</div><span class="tag '+(r.result==='异常'?'t-bad':'t-ok')+'">'+r.result+'</span></div><div class="muted" style="margin-top:6px;">'+r.deviceId+' · '+r.date+' '+r.time+'</div><div class="muted">点检人：'+esc(r.inspector)+(r.photo?' · 照片：'+esc(r.photo):'')+'</div></div>'
+  +'<div class="card"><h3>点检明细</h3>'+rows+'</div>'
+  +(r.remark?'<div class="card"><h3>备注</h3><div class="desc">'+esc(r.remark)+'</div></div>':'')
+  +'<div style="margin:14px 12px 0;"><button class="btn ghost" data-act="go" data-v="records">‹ 返回记录列表</button></div>';
+}
+function vAnomaly(){
+ var devOpts=DEVICES.map(function(d){ return '<option value="'+d.id+'">'+esc(d.name)+'</option>'; }).join('');
+ var rows=state.anomalies.length? state.anomalies.map(function(a){
+   var acts='';
+   if(a.status==='待处理') acts='<div class="actions"><button class="mini" data-act="ano" data-id="'+a.id+'" data-s="处理中">开始处理</button><button class="mini ghost" data-act="ano" data-id="'+a.id+'" data-s="已关闭">直接关闭</button></div>';
+   if(a.status==='处理中') acts='<div class="actions"><button class="mini" data-act="ano" data-id="'+a.id+'" data-s="已关闭">关闭异常</button></div>';
+   return '<div class="item"><div class="rowb"><div class="nm" style="flex:1;margin-right:8px;">'+esc(a.title)+'</div>'+anoTag(a.status)+'</div><div class="muted" style="margin-top:4px;">'+a.id+' · '+esc(a.deviceName)+'（'+a.deviceId+'）· 等级 '+esc(a.level)+'</div>'+(a.desc?'<div class="desc">'+esc(a.desc)+'</div>':'')+'<div class="muted" style="margin-top:4px;">上报：'+esc(a.reporter)+' · '+a.date+' '+a.time+' · 来源：'+esc(a.source)+'</div>'+(a.handler?'<div class="muted">处理人：'+esc(a.handler)+'</div>':'')+acts+'</div>';
+ }).join('') : '<div class="empty">暂无异常报告</div>';
+ return '<div style="margin:12px 12px 0;"><button class="btn" data-act="toggleform">'+(vAnomaly.open?'收起上报表单':'＋ 手动上报异常')+'</button></div>'
+  +(vAnomaly.open? '<div class="card"><h3>上报异常</h3><div class="label" style="margin-top:0;">设备</div><select id="aDev">'+devOpts+'</select><div class="label">等级</div><select id="aLevel"><option>低</option><option selected>中</option><option>高</option></select><div class="label">标题</div><input type="text" id="aTitle" placeholder="如：电机异响"><div class="label">描述</div><textarea id="aDesc" placeholder="异常现象、位置、影响（选填）" maxlength="200"></textarea><div style="margin-top:14px;"><button class="btn" data-act="createano">提交上报</button></div></div>':'')
+  +'<div class="card"><h3>异常报告（'+state.anomalies.length+'）</h3>'+rows+'</div>';
+}
+vAnomaly.open=false;
+function vAdmin(){
+ var s=stats();
+ var rows=DEVICES.map(function(d){ return '<div class="item"><div class="rowb"><div class="nm">'+esc(d.name)+'</div>'+statusTag(d.status)+'</div><div class="muted" style="margin-top:3px;">'+d.id+' · '+esc(d.type)+' · '+esc(d.workshop)+' · '+esc(d.location)+'</div><div class="muted">型号 '+esc(d.model)+' · 投用 '+esc(d.installDate)+'</div></div>'; }).join('');
+ var typeOpts=['注塑机','空压机','数控车床','数控铣床','起重机','冷却塔','打标机','通用'].map(function(t){ return '<option>'+t+'</option>'; }).join('');
+ return '<div class="stat3"><div class="box"><div class="n">'+s.rate+'%</div><div class="muted">今日完成率</div></div><div class="box"><div class="n">'+s.done+'/'+s.total+'</div><div class="muted">已检 / 总数</div></div><div class="box"><div class="n warn">'+s.open+'</div><div class="muted">未关闭异常</div></div></div>'
+  +'<div style="margin:12px 12px 0;"><button class="btn" data-act="toggleadd">'+(vAdmin.open?'收起表单':'＋ 新增设备')+'</button></div>'
+  +(vAdmin.open? '<div class="card"><h3>新增设备</h3><div class="label" style="margin-top:0;">设备名称 *</div><input type="text" id="dName" placeholder="如：3号注塑机"><div class="label">设备类型</div><select id="dType">'+typeOpts+'</select><div class="label">所在车间 *</div><input type="text" id="dWs" placeholder="如：注塑车间"><div class="label">位置</div><input type="text" id="dLoc" placeholder="如：A区3排"><div class="label">型号</div><input type="text" id="dModel" placeholder="如：HT-180T"><div style="margin-top:14px;"><button class="btn" data-act="adddev">保存设备</button></div></div>':'')
+  +'<div class="card"><h3>设备台账（'+DEVICES.length+' 台）</h3>'+rows+'</div>';
+}
+vAdmin.open=false;
+function vMine(){
+ var s=stats();
+ return '<div class="card" style="display:flex;align-items:center;gap:14px;"><div style="width:48px;height:48px;border-radius:50%;background:#1f6feb;color:#fff;font-size:20px;text-align:center;line-height:48px;flex:none;">张</div><div><div style="font-size:16px;font-weight:700;">'+USER+'</div><div class="muted">'+FACTORY+' · 点检员（演示账号）</div></div></div>'
+  +'<div class="card">'
+  +'<div class="item rowb clickable" data-act="go" data-v="anomaly"><div class="nm">异常报告</div><div class="muted">未关闭 '+s.open+' 条 ›</div></div>'
+  +'<div class="item rowb clickable" data-act="go" data-v="admin"><div class="nm">简易后台（台账 / 统计）</div><div class="muted">›</div></div>'
+  +'<div class="item rowb clickable" data-act="go" data-v="records"><div class="nm">点检记录</div><div class="muted">›</div></div></div>'
+  +'<div class="card"><h3>关于本演示</h3><div class="desc" style="color:#5f6368;">本页为作品演示：工厂「'+FACTORY+'」及全部设备、人员、记录均为虚构数据，保存在浏览器本地，无后端、无真实业务数据。正式版可接入云开发后端、真实扫码与消息提醒。</div><div style="margin-top:14px;"><button class="btn ghost" data-act="reset">重置演示数据</button></div></div>';
+}
+
+/* ===== 交互 ===== */
+function openInspect(id){
+ curDevice=device(id);
+ formItems=(TEMPLATES[curDevice.type]||TEMPLATES['通用']).map(function(it){ return { name:it.name, type:it.type, unit:it.unit||'', normal:it.normal||'', value: it.type==='toggle'?'正常':'' }; });
+ photoOn=false; remarkVal=''; view='inspect'; render();
+}
+function bind(){
+ document.querySelectorAll('[data-act]').forEach(function(el){
+  el.addEventListener('click', function(){
+   var act=el.dataset.act;
+   if(act==='go'){ view=el.dataset.v; render(); }
+   else if(act==='task'){ if(el.dataset.done==='1'){ toast('今日已点检'); } else openInspect(el.dataset.id); }
+   else if(act==='pick'){ toast('模拟扫码成功：'+el.dataset.id); setTimeout(function(){ openInspect(el.dataset.id); },450); }
+   else if(act==='tog'){ var i=+el.dataset.i; formItems[i].value=el.dataset.v; render(); }
+   else if(act==='photo'){ photoOn=!photoOn; render(); }
+   else if(act==='submit'){ submitInspect(); }
+   else if(act==='detail'){ vDetail.id=el.dataset.id; view='detail'; render(); }
+   else if(act==='clearf'){ recFilter={dev:'',date:''}; render(); }
+   else if(act==='toggleform'){ vAnomaly.open=!vAnomaly.open; render(); }
+   else if(act==='createano'){ createAnomaly(); }
+   else if(act==='ano'){ setAnoStatus(el.dataset.id, el.dataset.s); }
+   else if(act==='toggleadd'){ vAdmin.open=!vAdmin.open; render(); }
+   else if(act==='adddev'){ addDevice(); }
+   else if(act==='reset'){ if(confirm('将清空本地数据并恢复初始演示数据，确定吗？')){ state=seedState(); save(); view='home'; render(); toast('已重置演示数据'); } }
+  });
+ });
+ document.querySelectorAll('[data-num]').forEach(function(inp){ inp.addEventListener('input', function(){ formItems[+inp.dataset.num].value=inp.value; }); });
+ var rmk=$('remark'); if(rmk) rmk.addEventListener('input', function(){ remarkVal=rmk.value; });
+ var fd=$('fDev'), fdt=$('fDate');
+ if(fd) fd.addEventListener('change', function(){ recFilter.dev=fd.value; render(); });
+ if(fdt) fdt.addEventListener('change', function(){ recFilter.date=fdt.value; render(); });
+}
+function submitInspect(){
+ for(var i=0;i<formItems.length;i++){ if(formItems[i].type==='number'&&!formItems[i].value){ toast('请填写：'+formItems[i].name); return; } }
+ var bad=formItems.filter(function(it){ return it.value==='异常'; });
+ var now=new Date(), hh=now.getHours(), mm=now.getMinutes();
+ var rec={ id:'R-'+(state.seqR++), deviceId:curDevice.id, deviceName:curDevice.name, date:dstr(0), time:(hh<10?'0'+hh:hh)+':'+(mm<10?'0'+mm:mm), inspector:USER, result: bad.length?'异常':'正常', remark: remarkVal, photo: photoOn?'已拍照（演示占位）':'', items: formItems.map(function(it){ return {name:it.name,type:it.type,unit:it.unit,value:it.value}; }) };
+ state.records.unshift(rec);
+ if(bad.length){
+   var a={ id:'A-'+(state.seqA++), deviceId:rec.deviceId, deviceName:rec.deviceName, title: bad.map(function(it){return it.name;}).join('；'), desc: rec.remark||'点检发现异常，请处理。', level:'中', status:'待处理', reporter:USER, date:rec.date, time:rec.time, source:'点检自动生成', handler:'' };
+   state.anomalies.unshift(a); save();
+   toast('已提交（含异常），自动生成异常报告 '+a.id);
+   setTimeout(function(){ view='anomaly'; render(); },900);
+ } else {
+   save(); toast('点检已提交'); view='home'; render();
+ }
+}
+function createAnomaly(){
+ var title=$('aTitle').value.trim();
+ if(!title){ toast('请填写异常标题'); return; }
+ var d=device($('aDev').value);
+ state.anomalies.unshift({ id:'A-'+(state.seqA++), deviceId:d.id, deviceName:d.name, title:title, desc:$('aDesc').value.trim(), level:$('aLevel').value, status:'待处理', reporter:USER, date:dstr(0), time:'刚刚', source:'手动上报', handler:'' });
+ save(); vAnomaly.open=false; render(); toast('异常已上报');
+}
+function setAnoStatus(id,s){
+ state.anomalies.forEach(function(a){ if(a.id===id){ a.status=s; if(s==='处理中'&&!a.handler) a.handler=USER; } });
+ save(); render(); toast('状态已更新为：'+s);
+}
+function addDevice(){
+ var name=$('dName').value.trim(), ws=$('dWs').value.trim();
+ if(!name||!ws){ toast('请填写设备名称和车间'); return; }
+ var n=DEVICES.length+1, id='EQ-'+(n<10?'00'+n:(n<100?'0'+n:n));
+ DEVICES.push({ id:id, name:name, type:$('dType').value, workshop:ws, location:$('dLoc').value.trim()||'未填写', status:'运行', model:$('dModel').value.trim()||'—', installDate:dstr(0) });
+ vAdmin.open=false; render(); toast('已添加设备 '+id+'（注：新增设备仅保存在本页内存，刷新后恢复）');
+}
+document.querySelectorAll('.tabbar button').forEach(function(b){ b.addEventListener('click', function(){ view=b.dataset.tab; render(); }); });
+render();
+</script>
+</body>
+</html>
